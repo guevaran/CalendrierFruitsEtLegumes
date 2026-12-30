@@ -9,7 +9,6 @@
 build/
 coverage/
 generated_plugin_registrant.dart
-pubspec.lock
 
 # =========================================
 # IDE & Editor Settings
@@ -96,5 +95,6 @@ fastlane/screenshots/**/*.png
 # Miscellaneous
 # =========================================
 *.lock
+!pubspec.lock
 *.pid
 *.seed

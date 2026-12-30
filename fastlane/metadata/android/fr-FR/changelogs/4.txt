@@ -1,0 +1,1 @@
+Première version F-Droid. Ajout des métadonnées F-Droid et correction d'un accent dans le titre.

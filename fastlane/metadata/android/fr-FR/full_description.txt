@@ -1,0 +1,13 @@
+Calendrier Fruits et Légumes vous aide à choisir des fruits, légumes et céréales de saison en France.
+
+Fonctionnalités :
+- Calendrier des produits de saison par mois
+- Liste alphabétique avec recherche
+- Filtres fruits, légumes et céréales
+- Fiches détaillées avec description et saisonnalité de chaque produit
+- Fonctionne hors ligne : données et images intégrées à l'application
+- Préférences enregistrées uniquement en local ; aucun suivi, aucune publicité, aucun accès réseau
+
+Remarque : les données de saisonnalité concernent uniquement la France et ne sont pas adaptées aux autres pays.
+
+L'application est un logiciel libre sous licence MIT. Vous pouvez soutenir son développement via le lien Ko-fi dans l'application.

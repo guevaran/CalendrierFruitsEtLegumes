@@ -24,24 +24,46 @@ RepoType: git
 Repo: https://github.com/guevaran/CalendrierFruitsEtLegumes.git
 
 Builds:
-  - versionName: 1.0.0
-    versionCode: 3
-    commit: v1.0.0
-    subdir: .
-    gradle:
-      - yes
-    output: "['build/app/outputs/flutter-apk/app-release.apk']"
+  - versionName: 1.0.1
+    versionCode: 4
+    commit: v1.0.1
+    sudo:
+      - mkdir -p /upstream/github.com/guevaran
+      - rm -rf /upstream/github.com/guevaran/CalendrierFruitsEtLegumes
+      - chown -R vagrant /upstream/github.com/guevaran
+    output: build/app/outputs/flutter-apk/app-release.apk
+    srclibs:
+      - flutter@3.35.6
     rm:
       - ios
-      - macos
-      - windows
       - linux
+      - macos
       - web
-    prebuild: sdkmanager --licenses || true
-    build: ./gradlew assembleRelease
+      - windows
+    prebuild:
+      - export repo=/upstream/github.com/guevaran/CalendrierFruitsEtLegumes
+      - cd ..
+      - mv fr.guev.calendrier_fruits_legumes $repo
+      - pushd $repo
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+      - popd
+      - mv $repo fr.guev.calendrier_fruits_legumes
+    scandelete:
+      - .pub-cache
+    build:
+      - export repo=/upstream/github.com/guevaran/CalendrierFruitsEtLegumes
+      - cd ..
+      - mv fr.guev.calendrier_fruits_legumes $repo
+      - pushd $repo
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --no-pub
+      - popd
+      - mv $repo fr.guev.calendrier_fruits_legumes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
-CurrentVersion: 1.0.0
-CurrentVersionCode: 3
+CurrentVersion: 1.0.1
+CurrentVersionCode: 4

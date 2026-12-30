@@ -3,7 +3,6 @@ import 'package:calendrier_fruits_et_legumes/components/liste.dart';
 import 'package:calendrier_fruits_et_legumes/components/calendrier.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class HomePage extends StatefulWidget {

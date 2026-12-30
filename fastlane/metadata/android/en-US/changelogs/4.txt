@@ -1,0 +1,1 @@
+Initial F-Droid release. Added F-Droid metadata and fixed an accent in the app title.
