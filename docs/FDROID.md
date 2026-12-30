@@ -27,8 +27,9 @@ The build enables `--enforce-lockfile`, so `pubspec.lock` must be committed and 
 1. Update `version` in `pubspec.yaml` (`X.Y.Z+N`; `N` is the Android versionCode).
 2. Add a changelog file `fastlane/metadata/android/<locale>/changelogs/<N>.txt` (max 500 chars) for each locale.
 3. Run `flutter pub get`, `flutter analyze`, `flutter test`, and `flutter build apk --release` on a clean tree.
-4. Commit and create an annotated/lightweight tag `vX.Y.Z`; push the tag.
-5. Update `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` (`Builds.commit`, `versionName`, `versionCode`, `CurrentVersion`, `CurrentVersionCode`) and push a merge request to `fdroiddata` adding that file as `metadata/fr.guev.calendrier_fruits_legumes.yml`.
+4. Commit all release changes and record the full 40-char commit hash.
+5. Update `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` (`Builds.commit` = full commit hash, not a tag/branch; `versionName`, `versionCode`, `CurrentVersion`, `CurrentVersionCode`), commit, create tag `vX.Y.Z`, and push `main` and the tag.
+6. Update the fork `guevaran/f-droid-data` from upstream `master`, copy the metadata file to `metadata/fr.guev.calendrier_fruits_legumes.yml`, commit, push a branch, and open a merge request against `fdroid/fdroiddata` `master`.
 
 ## Local verification
 

@@ -26,7 +26,7 @@ Repo: https://github.com/guevaran/CalendrierFruitsEtLegumes.git
 Builds:
   - versionName: 1.0.1
     versionCode: 4
-    commit: v1.0.1
+    commit: d34c4bdad8ff1c7da8767c1a91b961b5a5648d09
     sudo:
       - mkdir -p /upstream/github.com/guevaran
       - rm -rf /upstream/github.com/guevaran/CalendrierFruitsEtLegumes

@@ -39,8 +39,9 @@ Flutter app (Dart >= 3.0.5) listing seasonal fruits, vegetables, and cereals in 
 
 1. Bump `version: X.Y.Z+N` in `pubspec.yaml`.
 2. Add `fastlane/metadata/android/en-US/changelogs/N.txt` and `fastlane/metadata/android/fr-FR/changelogs/N.txt` (max 500 chars).
-3. Update `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml`: `Builds[0].commit` = future `vX.Y.Z` tag, `versionName` = `X.Y.Z`, `versionCode` = `N`, `CurrentVersion` = `X.Y.Z`, `CurrentVersionCode` = `N`.
-4. Run `flutter pub get --enforce-lockfile`, `flutter analyze`, `flutter test`, `flutter build apk --release`; commit all changes including `pubspec.lock`.
-5. Create and push tag `vX.Y.Z` (`git tag vX.Y.Z`, `git push origin main`, `git push origin vX.Y.Z`).
-6. Fork `fdroid/fdroiddata` on GitLab (`https://gitlab.com/fdroid/fdroiddata/-/forks/new`) into the maintainer's account, clone it, copy `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` to `metadata/fr.guev.calendrier_fruits_legumes.yml`, commit on a branch, and push to the fork.
-7. Open a merge request from the fork branch to `fdroid/fdroiddata` `master` (stop and confirm before submitting); mention repo URL, tag `vX.Y.Z`, MIT license, and pinned Flutter version.
+3. Run `flutter pub get --enforce-lockfile`, `flutter analyze`, `flutter test`, `flutter build apk --release`.
+4. Commit all release changes including `pubspec.lock`; the resulting full 40-char commit hash is the build commit used by F-Droid.
+5. Update `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml`: `Builds[0].commit` = the full 40-char release commit hash (fdroiddata requires a full hash, never a tag/branch), `versionName` = `X.Y.Z`, `versionCode` = `N`, `CurrentVersion` = `X.Y.Z`, `CurrentVersionCode` = `N`; commit this metadata update.
+6. Create and push tag `vX.Y.Z` (`git tag vX.Y.Z`, `git push origin main`, `git push origin vX.Y.Z`).
+7. Update the fork `guevaran/f-droid-data` (local clone at `C:\Users\guevaran\Projets\f-droid-data`): fast-forward `master` to upstream `fdroid/fdroiddata` `master`, reset/update branch `guev-calendrier-fruits-legumes` from latest `master`, copy `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` to `metadata/fr.guev.calendrier_fruits_legumes.yml`, commit (`New app: fr.guev.calendrier_fruits_legumes`), and push to `origin`.
+8. Create a merge request from `guevaran/f-droid-data:guev-calendrier-fruits-legumes` to `fdroid/fdroiddata:master`; include repo URL, release commit hash/tag, MIT license, Flutter version, and explain reproducibility status. Stop and confirm before submitting the MR.
