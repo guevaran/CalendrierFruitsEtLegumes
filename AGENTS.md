@@ -29,9 +29,10 @@ Flutter app (Dart >= 3.0.5) listing seasonal fruits, vegetables, and cereals in 
 
 ## Release / F-Droid
 
-- Version lives in `pubspec.yaml` (`X.Y.Z+N`, N is Android versionCode); tag releases as `vX.Y.Z` (metadata expects the tag in `Builds.commit`).
-- F-Droid submission metadata lives in `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` (Flutter pinned via `srclibs: flutter@3.35.6`, fixed build path, `pub get --enforce-lockfile`) — update commit tag, versionName/versionCode, and CurrentVersion fields with each release.
+- Version lives in `pubspec.yaml` (`X.Y.Z+N`, N is Android versionCode); tag releases as `vX.Y.Z`.
+- F-Droid submission metadata lives in `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` (Flutter pinned via `srclibs: flutter@3.35.6`, fixed build path, `pub get --enforce-lockfile`) — `Builds.commit` must be the full 40-char release commit hash (not a tag/branch); update versionName/versionCode and CurrentVersion/CurrentVersionCode fields with each release.
 - Upstream store metadata (descriptions, changelogs by versionCode, icon, phone screenshots) lives in `fastlane/metadata/android/{en-US,fr-FR}/`. Add `changelogs/<versionCode>.txt` for every release.
+- Do **not** put `Summary`, `Description`, images, or changelogs in the fdroiddata metadata file; they belong upstream in `fastlane/`. Fdroiddata CI (`make-summary-translatable.py`) fails if `Summary` is present.
 - `docs/FDROID.md` documents local verification and the submission/tagging flow.
 - Android release signing is only configured when `android/key.properties` exists (see `android/key.properties.example`); otherwise release APKs are unsigned (expected for F-Droid, which signs them itself). To install locally on an emulator/device, build debug or sign the unsigned APK with the debug keystore via `apksigner`.
 

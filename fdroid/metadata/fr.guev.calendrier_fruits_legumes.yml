@@ -12,13 +12,6 @@ Changelog: https://github.com/guevaran/CalendrierFruitsEtLegumes/releases
 Donate: https://ko-fi.com/nicolasguevara
 
 AutoName: Calendrier Fruits et Legumes
-Summary: Fruits, legumes et cereales de saison en France
-Description: |
-  Application libre qui aide a choisir des fruits, legumes et cereales de saison en France.
-  - Recherche par mois
-  - Affichage rapide avec images WebP
-  - Theme simple avec police locale Handlee
-  - Pas de suivi, pas de pubs
 
 RepoType: git
 Repo: https://github.com/guevaran/CalendrierFruitsEtLegumes.git
