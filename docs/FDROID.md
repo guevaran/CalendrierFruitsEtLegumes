@@ -21,7 +21,7 @@ Key fields:
 - Flutter version: `srclibs: flutter@stable`, checked out from the value in `.github/workflows/release.yml`
 - build: `flutter build apk --release --no-pub --split-per-abi --target-platform=<abi>` for `android-arm`, `android-arm64`, and `android-x64`
 - outputs: `build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk`, `app-arm64-v8a-release.apk`, `app-x86_64-release.apk`
-- version codes: `VercodeOperation` `%c * 10 + 1/2/3` (e.g. pubspec `1.0.2+5` → `51`, `52`, `53`; `CurrentVersionCode: 53`)
+- version codes: Flutter `--split-per-abi` adds ABI offsets (`armeabi-v7a` +1000, `arm64-v8a` +2000, `x86_64` +4000), so `VercodeOperation` is `%c + 1000/2000/4000` (e.g. pubspec `1.0.2+5` → `1005`, `2005`, `4005`; `CurrentVersionCode: 4005`)
 - upstream store metadata: `fastlane/metadata/android/{en-US,fr-FR}/`
 
 The build enables `--enforce-lockfile`, so `pubspec.lock` must be committed and current before tagging.
@@ -32,7 +32,7 @@ The build enables `--enforce-lockfile`, so `pubspec.lock` must be committed and 
 2. Add a changelog file `fastlane/metadata/android/<locale>/changelogs/<N>.txt` (max 500 chars) for each locale.
 3. Run `flutter pub get --enforce-lockfile`, `flutter analyze`, `flutter test`, and `flutter build apk --release --split-per-abi` on a clean tree.
 4. Commit all release changes and record the full 40-char commit hash.
-5. Update `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` (all `Builds[].commit` = full commit hash, not a tag/branch; `versionName` = `X.Y.Z`; `versionCode` = `N*10+1/2/3`; `CurrentVersion` = `X.Y.Z`; `CurrentVersionCode` = `N*10+3`), commit, create tag `vX.Y.Z`, and push `main` and the tag.
+5. Update `fdroid/metadata/fr.guev.calendrier_fruits_legumes.yml` (all `Builds[].commit` = full commit hash, not a tag/branch; `versionName` = `X.Y.Z`; `versionCode` = `N+1000`/`N+2000`/`N+4000`; `CurrentVersion` = `X.Y.Z`; `CurrentVersionCode` = `N+4000`), commit, create tag `vX.Y.Z`, and push `main` and the tag.
 6. Update the fork `guevaran/f-droid-data` from upstream `master`, copy the metadata file to `metadata/fr.guev.calendrier_fruits_legumes.yml`, commit, push a branch, and open a merge request against `fdroid/fdroiddata` `master`.
 
 ## Local verification
