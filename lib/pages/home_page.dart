@@ -209,47 +209,54 @@ class _HomePageState extends State<HomePage> {
                     boxShadow: <BoxShadow>[BoxShadow(color: Theme.of(context).colorScheme.secondary, blurRadius: 4.0, offset: const Offset(0.0, 0.60))],
                     color: Theme.of(context).colorScheme.surface,
                   ),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(5),
-                        child: Icon(Icons.filter_alt, color: Theme.of(context).colorScheme.secondary),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(5),
+                              child: Icon(Icons.filter_alt, color: Theme.of(context).colorScheme.secondary),
+                            ),
+                            CheckboxButton(
+                              text: "Fruits",
+                              value: _showFruits.value,
+                              onTap: () {
+                                setState(() {
+                                  _showFruits.value = !_showFruits.value;
+                                });
+                                snapshot.data!.setBool('showFruits', _showFruits.value);
+                              },
+                            ),
+                            CheckboxButton(
+                              text: "Légumes",
+                              value: _showLegumes.value,
+                              onTap: () {
+                                setState(() {
+                                  _showLegumes.value = !_showLegumes.value;
+                                });
+                                snapshot.data!.setBool('showLegumes', _showLegumes.value);
+                              },
+                            ),
+                            CheckboxButton(
+                              text: "Céréales",
+                              value: _showCereales.value,
+                              onTap: () {
+                                setState(() {
+                                  _showCereales.value = !_showCereales.value;
+                                });
+                                snapshot.data!.setBool('showCereales', _showCereales.value);
+                              },
+                            ),
+                          ],
+                        ),
                       ),
-                      CheckboxButton(
-                        text: "Fruits",
-                        value: _showFruits.value,
-                        onTap: () {
-                          setState(() {
-                            _showFruits.value = !_showFruits.value;
-                          });
-                          snapshot.data!.setBool('showFruits', _showFruits.value);
-                        },
-                      ),
-                      CheckboxButton(
-                        text: "Légumes",
-                        value: _showLegumes.value,
-                        onTap: () {
-                          setState(() {
-                            _showLegumes.value = !_showLegumes.value;
-                          });
-                          snapshot.data!.setBool('showLegumes', _showLegumes.value);
-                        },
-                      ),
-                      CheckboxButton(
-                        text: "Céréales",
-                        value: _showCereales.value,
-                        onTap: () {
-                          setState(() {
-                            _showCereales.value = !_showCereales.value;
-                          });
-                          snapshot.data!.setBool('showCereales', _showCereales.value);
-                        },
-                      ),
-                    ],
+                    ),
                   ),
-                  // ),
                 ),
                 Expanded(child: IndexedStack(index: _selectedIndex, children: _navBarWidgets)),
               ],

@@ -1,4 +1,5 @@
 import 'package:calendrier_fruits_et_legumes/components/month.dart';
+import 'package:calendrier_fruits_et_legumes/components/scrollable_month_strip.dart';
 import 'package:calendrier_fruits_et_legumes/utils.dart';
 import 'package:flutter/material.dart';
 
@@ -13,11 +14,18 @@ class FruitDetailPage extends StatefulWidget {
 
 class _FruitDetailPageState extends State<FruitDetailPage> {
   late Future<Map<String, dynamic>> _months;
+  final _monthsScrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     _months = getDataFromJsonFile('months');
+  }
+
+  @override
+  void dispose() {
+    _monthsScrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -65,7 +73,7 @@ class _FruitDetailPageState extends State<FruitDetailPage> {
             ),
             Container(
               height: 80 * (textScale < 1 ? 1.0 : textScale),
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               child: FutureBuilder(
                 future: _months,
                 builder: (context, smonths) {
@@ -75,8 +83,10 @@ class _FruitDetailPageState extends State<FruitDetailPage> {
                     debugPrint(smonths.error.toString());
                     return Center(child: Text('An error has occured', style: TextStyle(color: Theme.of(context).colorScheme.error)));
                   } else if (smonths.hasData) {
-                    return SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
+                    return ScrollableMonthStrip(
+                      controller: _monthsScrollController,
+                      showArrows: true,
+                      fadeWidth: 20,
                       child: Row(
                         children: [
                           for (dynamic month in smonths.data!.values) Month(month: month, fruit: widget.fruit, horizontalPadding: 5),

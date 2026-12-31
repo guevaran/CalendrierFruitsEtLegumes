@@ -1,4 +1,5 @@
 import 'package:calendrier_fruits_et_legumes/components/month.dart';
+import 'package:calendrier_fruits_et_legumes/components/scrollable_month_strip.dart';
 import 'package:calendrier_fruits_et_legumes/pages/fruit_detail_page.dart';
 import 'package:flutter/material.dart';
 import 'package:linked_scroll_controller/linked_scroll_controller.dart';
@@ -8,7 +9,12 @@ class FruitListTile extends StatefulWidget {
   final Map<String, dynamic> months;
   final LinkedScrollControllerGroup monthsScrollControllerGroup;
 
-  const FruitListTile({super.key, required this.fruit, required this.months, required this.monthsScrollControllerGroup});
+  const FruitListTile({
+    super.key,
+    required this.fruit,
+    required this.months,
+    required this.monthsScrollControllerGroup,
+  });
 
   @override
   State<FruitListTile> createState() => _FruitListTileState();
@@ -62,9 +68,10 @@ class _FruitListTileState extends State<FruitListTile> {
               ),
             ),
             Expanded(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
+              child: ScrollableMonthStrip(
                 controller: _monthsScrollController,
+                showArrows: true,
+                fadeWidth: 20,
                 child: Row(
                   children: [
                     for (dynamic month in widget.months.values) Month(month: month, fruit: widget.fruit, horizontalPadding: 5),

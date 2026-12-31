@@ -28,6 +28,8 @@ void main() {
     expect(find.text('Calendrier Fruits et Légumes'), findsOneWidget);
     expect(find.text('Calendrier'), findsOneWidget);
     expect(find.text('Liste'), findsOneWidget);
+    expect(find.byTooltip('Mois précédents'), findsOneWidget);
+    expect(find.byTooltip('Mois suivants'), findsOneWidget);
 
     // Switch to the list view and search for an item.
     await tester.tap(find.text('Liste'));
@@ -44,6 +46,8 @@ void main() {
     await tester.tap(find.text('Fraise'));
     await tester.pumpAndSettle();
     expect(find.byType(FruitDetailPage), findsOneWidget);
+    expect(find.byTooltip('Mois précédents'), findsOneWidget);
+    expect(find.byTooltip('Mois suivants'), findsOneWidget);
 
     await tester.pageBack();
     await tester.pumpAndSettle();
@@ -54,6 +58,17 @@ void main() {
 
     await tester.tap(find.text('Liste'));
     await tester.pumpAndSettle();
+    expect(find.text('Faites défiler les mois'), findsNothing);
+    expect(find.byTooltip('Mois précédents'), findsWidgets);
+    expect(find.byTooltip('Mois suivants'), findsWidgets);
+
+    // Tapping a month arrow must not open the detail page, including disabled arrows.
+    await tester.tap(find.byTooltip('Mois précédents').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(FruitDetailPage), findsNothing);
+    await tester.tap(find.byTooltip('Mois suivants').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(FruitDetailPage), findsNothing);
 
     await tester.enterText(find.byType(TextField), 'ch');
     await tester.pumpAndSettle();
@@ -109,6 +124,10 @@ void main() {
 
     await pumpApp(tester);
     expect(tester.takeException(), isNull);
+
+    final fruitsY = tester.getCenter(find.text('Fruits')).dy;
+    expect(tester.getCenter(find.text('Légumes')).dy, closeTo(fruitsY, 0.1));
+    expect(tester.getCenter(find.text('Céréales')).dy, closeTo(fruitsY, 0.1));
 
     await tester.tap(find.text('Liste'));
     await tester.pumpAndSettle();

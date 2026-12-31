@@ -116,7 +116,11 @@ class _ListeState extends State<Liste> {
                     debugPrint(smonths.error.toString());
                     return Center(child: Text('An error has occured', style: TextStyle(color: Theme.of(context).colorScheme.error)));
                   } else if (snapshot.hasData || smonths.hasData) {
-                    return FruitListTile(fruit: _filteredFruits![i], months: smonths.data!, monthsScrollControllerGroup: _monthsScrollControllers);
+                    return FruitListTile(
+                      fruit: _filteredFruits![i],
+                      months: smonths.data!,
+                      monthsScrollControllerGroup: _monthsScrollControllers,
+                    );
                   } else {
                     return const Center(child: CircularProgressIndicator());
                   }
@@ -128,7 +132,6 @@ class _ListeState extends State<Liste> {
           ),
         ),
         Container(
-          // height: 100,
           padding: const EdgeInsets.all(10),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -176,3 +179,4 @@ class _ListeState extends State<Liste> {
     );
   }
 }
+
