@@ -1,0 +1,1 @@
+Documented image provenance and AI-generated image licensing; added Ko-fi logo exception; removed watermark from lettuce illustration.

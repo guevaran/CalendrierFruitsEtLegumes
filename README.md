@@ -90,20 +90,30 @@ Issues and PRs are welcome. If you add items, update both the JSON data and imag
 
 ## License
 
-MIT (see `LICENSE`). This covers the source code, the JSON data, the original product
-illustrations in `assets/imgs/`, and the app logo/icons in `assets/logo/`.
+MIT (see `LICENSE`).
+
+The MIT License covers the source code, JSON data, application logo and icons in `assets/logo/`, and other project-created assets, except for third-party materials and assets explicitly identified below.
 
 ### Asset licensing and provenance
 
--   `assets/imgs/` (product illustrations and fallback image) and `assets/logo/` (logo, adaptive
-    icon and variants): original works created by Nicolas GUEVARA for this project and released
-    under the MIT License.
--   `assets/google_fonts/Handlee-Regular.ttf`: Handlee font, Copyright (c) 2011 Joe Prince,
-    Vissol Ltd., licensed under the SIL Open Font License 1.1 (see
-    `assets/google_fonts/OFL.txt`).
--   `assets/json/` (`fruits.json`, `months.json`): seasonality data and descriptions created for
-    this project and released under the MIT License.
+- `assets/imgs/` — Product illustrations and fallback image (except `kofi.webp`): generated using Stable Diffusion 1.5, released under the CreativeML OpenRAIL-M license, and edited by Nicolas GUEVARA. These images are distributed as part of this project under the MIT License, to the extent that applicable rights can be licensed, and subject to applicable laws and third-party rights. See "AI-generated images" below.
+- `assets/imgs/kofi.webp` — Exception: this is the Ko-fi logo, a trademark and asset of Ko-fi. It is not covered by the MIT License and is used solely to identify and link to the Ko-fi donation service. All rights belong to their respective owners.
+- `assets/logo/` — Application logo, adaptive icon and variants, prepared for this project by Nicolas GUEVARA and released under the MIT License.
+- `assets/google_fonts/Handlee-Regular.ttf` — Handlee font, Copyright (c) 2011 Joe Prince, Vissol Ltd., licensed under the SIL Open Font License 1.1 (see `assets/google_fonts/OFL.txt`).
+- `assets/json/` (`fruits.json`, `months.json`) — Seasonality data and descriptions created for this project and released under the MIT License.
+
+### AI-generated images
+
+Some images included in this application were generated using Stable Diffusion 1.5, released under the [CreativeML OpenRAIL-M license](https://github.com/CompVis/stable-diffusion/blob/main/LICENSE).
+
+Under that license, the model's licensors do not claim ownership of the outputs generated using the model, subject to the license terms.
+
+The generated images are distributed as part of this project under the MIT License, to the extent that applicable rights can be licensed. Their use, reproduction, modification and distribution remain subject to applicable laws and third-party rights.
+
+AI-generated images may not qualify for copyright protection in all jurisdictions. Any applicable intellectual property rights are therefore subject to the laws of the relevant jurisdiction.
+
+Stable Diffusion is acknowledged solely as the technology used to generate some of the visual content. This acknowledgment does not imply any endorsement, sponsorship or affiliation with Stability AI or other model contributors.
 
 ## Acknowledgements
 
--   Google Fonts (Handlee) — SIL Open Font License 1.1
+- Google Fonts — Handlee, licensed under the SIL Open Font License 1.1.
