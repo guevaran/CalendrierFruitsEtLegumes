@@ -1,0 +1,1 @@
+Added asset licensing information, pinned Flutter version for releases, split APKs per ABI, fixed search when filters/sort change, accent-aware A-Z sorting, large-font layout, preserved selected month across tabs, and corrected season data.

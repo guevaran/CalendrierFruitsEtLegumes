@@ -57,10 +57,11 @@ class _ListeState extends State<Liste> {
   }
 
   void _filterFruits([String? searchValue]) {
+    final query = searchValue ?? _searchController.text;
     _filteredFruits = [];
     _fruitsById.then((fruitsById) {
       for (var k in fruitsById.keys) {
-        if (_checkFruitType(fruitsById[k]['type']) && _checkSearchBar(fruitsById[k]['label'], searchValue)) {
+        if (_checkFruitType(fruitsById[k]['type']) && _checkSearchBar(fruitsById[k]['label'], query)) {
           _filteredFruits!.add(fruitsById[k]);
         }
       }
@@ -68,7 +69,7 @@ class _ListeState extends State<Liste> {
       // sorting
       switch (widget.sortBy.value) {
         case 'alphabet':
-          _filteredFruits!.sort((e1, e2) => e1['label'].compareTo(e2['label']));
+          _filteredFruits!.sort((e1, e2) => compareLabelsAlphabetically(e1['label'] as String, e2['label'] as String));
           break;
       }
     });
@@ -90,16 +91,11 @@ class _ListeState extends State<Liste> {
   }
 
   bool _checkSearchBar(String fruitLabel, String? searchValue) {
-    if (searchValue == null) {
+    if (searchValue == null || searchValue.isEmpty) {
       // Search bar empty
       return true;
-    } else {
-      if (formatForSearch(fruitLabel).startsWith(formatForSearch(searchValue))) {
-        return true;
-      } else {
-        return false;
-      }
     }
+    return formatForSearch(fruitLabel).startsWith(formatForSearch(searchValue));
   }
 
   @override

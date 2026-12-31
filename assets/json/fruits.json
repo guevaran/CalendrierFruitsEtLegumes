@@ -12,7 +12,7 @@
 		"label": "Framboise",
 		"type": "fruit",
 		"img_path": "framboise.webp",
-		"months": ["6", "7", "8", "10"],
+		"months": ["6", "7", "8", "9", "10"],
 		"description": "La framboise, petite baie délicieusement parfumée, est un régal pour les papilles. Elle s'apprécie autant fraîche que dans des desserts et des confitures."
 	},
 	"44": {
@@ -153,7 +153,7 @@
 		"label": "Concombre",
 		"type": "legume",
 		"img_path": "concombre.webp",
-		"months": ["4", "5", "6", "7", "9", "10"],
+		"months": ["4", "5", "6", "7", "8", "9", "10"],
 		"description": "Le concombre, légume rafraîchissant, est souvent consommé frais en salade. Sa texture croquante et son goût léger en font un ingrédient populaire pour les plats estivaux."
 	},
 	"61": {
@@ -539,7 +539,7 @@
 		"label": "Potiron",
 		"type": "legume",
 		"img_path": "potiron.webp",
-		"months": ["9"],
+		"months": ["9", "10", "11", "12"],
 		"description": "Le potiron, variété de courge, est souvent utilisé pour préparer des soupes, des purées et des plats d'automne. Sa chair sucrée et orangée est appréciée pour sa saveur caractéristique."
 	},
 	"117": {
@@ -611,7 +611,7 @@
 		"label": "Salsifi",
 		"type": "legume",
 		"img_path": "salsifi.webp",
-		"months": ["2", "3", "10", "11", "12"],
+		"months": ["1", "2", "3", "10", "11", "12"],
 		"description": "Le salsifi, également appelé scorsonère, est un légume racine avec une saveur subtile et délicate. Il peut être cuit, frit ou utilisé dans les soupes et les ragoûts."
 	},
 	"69": {
@@ -683,7 +683,7 @@
 		"label": "Orge",
 		"type": "cereale",
 		"img_path": "orge.webp",
-		"months": ["6", "7", "8", "8", "12"],
+		"months": ["6", "7", "8", "12"],
 		"description": "L'orge est une céréale polyvalente, souvent utilisée dans les soupes, les salades et les plats d'accompagnement. Elle a une texture moelleuse et une saveur légèrement noisette."
 	},
 	"101": {

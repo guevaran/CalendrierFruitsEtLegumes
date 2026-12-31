@@ -25,6 +25,7 @@ void main() {
       for (final month in months) {
         expect(int.tryParse(month), inInclusiveRange(1, 12), reason: '${entry.key}: $month');
       }
+      expect(months.toSet().length, months.length, reason: '${entry.key}: duplicate month');
 
       final imgPath = fruit['img_path'] as String?;
       if (imgPath != null) {
@@ -50,5 +51,12 @@ void main() {
     expect(formatForSearch('Échalotte'), 'echalotte');
     expect(formatForSearch('FRAISE'), 'fraise');
     expect(formatForSearch('Cœur'), 'cœur');
+  });
+
+  test('compareLabelsAlphabetically ignores accents and case', () {
+    expect(compareLabelsAlphabetically('Échalote', 'Tournesol'), lessThan(0));
+    expect(compareLabelsAlphabetically('Épinard', 'Tournesol'), lessThan(0));
+    expect(compareLabelsAlphabetically('Châtaigne', 'Chou rouge'), lessThan(0));
+    expect(compareLabelsAlphabetically('fraise', 'Framboise'), lessThan(0));
   });
 }

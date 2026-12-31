@@ -22,6 +22,8 @@ class _FruitDetailPageState extends State<FruitDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+
     return Scaffold(
       appBar: AppBar(title: Text(widget.fruit['label'])),
       body: SingleChildScrollView(
@@ -62,7 +64,7 @@ class _FruitDetailPageState extends State<FruitDetailPage> {
               ),
             ),
             Container(
-              height: 80,
+              height: 80 * (textScale < 1 ? 1.0 : textScale),
               padding: const EdgeInsets.symmetric(horizontal: 40),
               child: FutureBuilder(
                 future: _months,

@@ -18,7 +18,7 @@ Note: Data is France-focused. Results are not suitable outside France.
 
 ## Tech stack
 
--   Flutter 3 (Dart >= 3.0.5)
+-   Flutter 3.35.6 (pinned in `.github/workflows/release.yml`), Dart >= 3.0.5
 -   Packages: shared_preferences, url_launcher, scrollable_positioned_list, linked_scroll_controller, simple_icons
 -   Assets: images in `assets/imgs/`, JSON data in `assets/json/`
 
@@ -90,9 +90,20 @@ Issues and PRs are welcome. If you add items, update both the JSON data and imag
 
 ## License
 
-MIT
+MIT (see `LICENSE`). This covers the source code, the JSON data, the original product
+illustrations in `assets/imgs/`, and the app logo/icons in `assets/logo/`.
+
+### Asset licensing and provenance
+
+-   `assets/imgs/` (product illustrations and fallback image) and `assets/logo/` (logo, adaptive
+    icon and variants): original works created by Nicolas GUEVARA for this project and released
+    under the MIT License.
+-   `assets/google_fonts/Handlee-Regular.ttf`: Handlee font, Copyright (c) 2011 Joe Prince,
+    Vissol Ltd., licensed under the SIL Open Font License 1.1 (see
+    `assets/google_fonts/OFL.txt`).
+-   `assets/json/` (`fruits.json`, `months.json`): seasonality data and descriptions created for
+    this project and released under the MIT License.
 
 ## Acknowledgements
 
--   Product images and data curated for educational use
--   Google Fonts (Handlee)
+-   Google Fonts (Handlee) — SIL Open Font License 1.1

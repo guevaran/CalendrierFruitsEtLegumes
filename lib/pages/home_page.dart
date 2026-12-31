@@ -21,7 +21,7 @@ class _HomePageState extends State<HomePage> {
   // Shared preferences (stored locally)
   late Future<SharedPreferences> _prefs;
 
-  static late final List<Widget> _navBarWidgets;
+  late final List<Widget> _navBarWidgets;
 
   void _onItemTapped(int index) {
     setState(() {
@@ -209,10 +209,9 @@ class _HomePageState extends State<HomePage> {
                     boxShadow: <BoxShadow>[BoxShadow(color: Theme.of(context).colorScheme.secondary, blurRadius: 4.0, offset: const Offset(0.0, 0.60))],
                     color: Theme.of(context).colorScheme.surface,
                   ),
-                  // child: SingleChildScrollView(
-                  //   scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(5),
@@ -252,7 +251,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   // ),
                 ),
-                Expanded(child: _navBarWidgets.elementAt(_selectedIndex)),
+                Expanded(child: IndexedStack(index: _selectedIndex, children: _navBarWidgets)),
               ],
             ),
             bottomNavigationBar: BottomNavigationBar(

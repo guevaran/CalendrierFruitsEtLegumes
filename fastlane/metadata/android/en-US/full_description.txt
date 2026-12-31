@@ -8,6 +8,6 @@ Features:
 - Works offline: data and images are bundled with the app
 - Local preferences only; no tracking, no ads, no network access
 
-Note: seasonality data is specific to France and is not suitable for other countries.
+Note: seasonality data is specific to France and is not suitable for other countries. The app interface is in French.
 
 The app is free software under the MIT license. If you enjoy it, you can support development via the Ko-fi link in the app.

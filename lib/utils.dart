@@ -15,3 +15,8 @@ String formatForSearch(String str) {
 
   return str.toLowerCase();
 }
+
+int compareLabelsAlphabetically(String a, String b) {
+  final normalized = formatForSearch(a).compareTo(formatForSearch(b));
+  return normalized != 0 ? normalized : a.compareTo(b);
+}

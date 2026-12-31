@@ -1,5 +1,6 @@
 import 'package:calendrier_fruits_et_legumes/components/fruit_tile.dart';
 import 'package:calendrier_fruits_et_legumes/components/month.dart';
+import 'package:calendrier_fruits_et_legumes/utils.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
@@ -81,7 +82,7 @@ class _CalendrierState extends State<Calendrier> {
       for (var i = 1; i <= 12; i++) {
         switch (widget.sortBy.value) {
           case 'alphabet':
-            _fruitsByMonth![i.toString()].sort((e1, e2) => e1['label'].compareTo(e2['label']) as int);
+            _fruitsByMonth![i.toString()].sort((e1, e2) => compareLabelsAlphabetically(e1['label'] as String, e2['label'] as String));
             break;
         }
       }
@@ -105,6 +106,8 @@ class _CalendrierState extends State<Calendrier> {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+
     return Column(
       children: [
         Expanded(
@@ -138,7 +141,7 @@ class _CalendrierState extends State<Calendrier> {
           ),
         ),
         Container(
-          height: 60,
+          height: 60 * (textScale < 1 ? 1.0 : textScale),
           decoration: BoxDecoration(
             border: Border.all(width: 2, color: Colors.grey.shade400),
             // boxShadow: <BoxShadow>[BoxShadow(color: Theme.of(context).colorScheme.secondary, blurRadius: 2.0, offset: const Offset(0.0, -0.6))],

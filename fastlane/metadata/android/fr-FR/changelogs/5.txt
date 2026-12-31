@@ -1,0 +1,1 @@
+Ajout des informations de licence des images, version Flutter épinglée pour les releases, APK séparés par ABI, recherche conservée lors des filtres/tri, tri A-Z avec accents, mise en page grands caractères, mois sélectionné conservé entre les onglets et correction des saisons.
