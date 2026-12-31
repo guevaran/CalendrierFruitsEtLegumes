@@ -1,0 +1,1 @@
+Updated ABI-split version code scheme for F-Droid compatibility.

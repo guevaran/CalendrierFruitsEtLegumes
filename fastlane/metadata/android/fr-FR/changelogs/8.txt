@@ -1,0 +1,1 @@
+Mise à jour du schéma des codes de version pour les APK divisés par ABI afin de respecter les conventions F-Droid.
