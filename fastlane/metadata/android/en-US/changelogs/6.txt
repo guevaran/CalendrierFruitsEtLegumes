@@ -1,0 +1,1 @@
+Added asset licensing info, ABI-split APKs, pinned Flutter version, horizontal month navigation arrows, preserved search/month state, accent-aware sorting, large-font fixes, and UI polish.

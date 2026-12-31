@@ -1,0 +1,1 @@
+Ajout des licences des images, APK séparés par ABI, version Flutter épinglée, flèches de navigation des mois, conservation de la recherche et du mois sélectionné, tri avec accents, grands caractères et améliorations d’interface.
